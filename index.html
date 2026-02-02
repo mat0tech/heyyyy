@@ -346,11 +346,6 @@
             // Change button text
             yesBtn.textContent = "I knew it! 😍";
             maybeBtn.style.display = 'none';
-            
-            // Send email confirmation
-            const subject = encodeURIComponent("YES! I'll be your Valentine! 💕");
-            const body = encodeURIComponent("Yes! I'd love to be your girlfriend this Valentine's Day! ❤️\n\nWith love,\n[Your name here]");
-            window.location.href = `mailto:kevinmatt095@gmail.com?subject=${subject}&body=${body}`;
         });
 
         maybeBtn.addEventListener('click', () => {
@@ -394,7 +389,23 @@
             });
             
             animation.onfinish = () => confetti.remove();
- 
+        }
+
+        // Music control (visual only - no actual audio)
+        const musicControl = document.getElementById('musicControl');
+        const musicIcon = document.getElementById('musicIcon');
+        let musicPlaying = false;
+
+        musicControl.addEventListener('click', () => {
+            musicPlaying = !musicPlaying;
+            if (musicPlaying) {
+                musicIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+                musicControl.style.background = 'rgba(255, 20, 147, 0.3)';
+            } else {
+                musicIcon.innerHTML = '<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>';
+                musicControl.style.background = 'rgba(255, 255, 255, 0.2)';
+            }
+        });
     </script>
 </body>
 </html>
